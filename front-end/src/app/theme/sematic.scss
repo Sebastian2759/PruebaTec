@@ -1,0 +1,19 @@
+:root {
+  --page-bg: var(--color-surface-50);
+  --card-bg: var(--color-surface-0);
+  --text-default: var(--color-text);
+  --text-soft: var(--color-text-soft);
+  --border-default: var(--color-border);
+
+  --btn-primary-bg: var(--color-primary-500);
+  --btn-primary-bg-hover: var(--color-primary-600);
+  --btn-primary-text: var(--color-text-inverse);
+
+  --btn-secondary-bg: var(--color-surface-0);
+  --btn-secondary-border: var(--color-border);
+  --btn-secondary-text: var(--color-text);
+
+  --state-success: var(--color-success-500);
+  --state-danger: var(--color-danger-500);
+  --state-warning: var(--color-warning-500);
+}

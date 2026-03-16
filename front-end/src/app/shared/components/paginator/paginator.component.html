@@ -1,0 +1,5 @@
+<div class="paginator card">
+  <button class="btn btn-secondary" (click)="previous()" [disabled]="pageNumber <= 1">Previous</button>
+  <span>Page {{ pageNumber }} of {{ totalPages() || 1 }}</span>
+  <button class="btn btn-secondary" (click)="next()" [disabled]="pageNumber >= totalPages()">Next</button>
+</div>

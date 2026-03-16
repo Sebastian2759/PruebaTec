@@ -1,0 +1,108 @@
+<div class="page-container">
+  <div class="card block">
+    <h2>Users</h2>
+
+    <div class="filters">
+      <input #nameInput type="text" placeholder="Name" (input)="store.updateFilters({ name: nameInput.value })" />
+      <input #lastNameInput type="text" placeholder="Last name" (input)="store.updateFilters({ lastName: lastNameInput.value })" />
+      <input #emailInput type="text" placeholder="Email" (input)="store.updateFilters({ email: emailInput.value })" />
+      <input #countryInput type="text" placeholder="Country code" (input)="store.updateFilters({ countryCode: countryInput.value })" />
+      <button class="btn btn-primary" (click)="search()">Search</button>
+    </div>
+
+    @if (store.loading()) {
+      <p>Loading...</p>
+    } @else {
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Last name</th>
+            <th>Email</th>
+            <th>Country</th>
+            <th>Info</th>
+            <th>Deleted</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of store.items(); track item.id) {
+            <tr>
+              <td>{{ item.name }}</td>
+              <td>{{ item.lastName }}</td>
+              <td>{{ item.email }}</td>
+              <td>{{ item.countryCode }}</td>
+              <td>{{ item.wantsInformation | yesNo }}</td>
+              <td>{{ item.isDeleted | yesNo }}</td>
+              <td class="actions">
+                <button class="btn btn-secondary" (click)="openDetail(item.id)">Detail</button>
+                <button class="btn btn-secondary" (click)="openEdit(item.id)">Edit</button>
+                <button class="btn btn-secondary" (click)="openDelete(item.id)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <app-paginator
+        [pageNumber]="store.pageNumber()"
+        [pageSize]="store.pageSize()"
+        [totalCount]="store.totalCount()"
+        (pageChange)="changePage($event)">
+      </app-paginator>
+    }
+  </div>
+
+  <div class="card block">
+    <h3>Create user</h3>
+
+    <form [formGroup]="createForm" (ngSubmit)="create()" class="form-grid">
+      <input type="text" formControlName="name" placeholder="Name" />
+      <input type="text" formControlName="lastName" placeholder="Last name" />
+      <input type="email" formControlName="email" placeholder="Email" />
+      <input type="date" formControlName="birthDate" />
+      <input type="text" formControlName="phone" placeholder="Phone" />
+      <input type="text" formControlName="countryCode" placeholder="Country code" />
+      <label>
+        <input type="checkbox" formControlName="wantsInformation" />
+        Wants information
+      </label>
+      <button class="btn btn-primary" type="submit">Create</button>
+    </form>
+  </div>
+
+  <app-modal [open]="detailModalOpen()" title="User detail" (closeModal)="detailModalOpen.set(false)">
+    @if (store.selectedUser(); as user) {
+      <div class="detail-grid">
+        <p><strong>Name:</strong> {{ user.name }}</p>
+        <p><strong>Last name:</strong> {{ user.lastName }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Birth date:</strong> {{ user.birthDate }}</p>
+        <p><strong>Phone:</strong> {{ user.phone }}</p>
+        <p><strong>Country:</strong> {{ user.countryCode }}</p>
+        <p><strong>Wants information:</strong> {{ user.wantsInformation | yesNo }}</p>
+      </div>
+    }
+  </app-modal>
+
+  <app-modal [open]="editModalOpen()" title="Edit user" (closeModal)="editModalOpen.set(false)">
+    <form [formGroup]="createForm" (ngSubmit)="saveEdit()" class="form-grid">
+      <input type="text" formControlName="name" placeholder="Name" />
+      <input type="text" formControlName="lastName" placeholder="Last name" />
+      <input type="email" formControlName="email" placeholder="Email" />
+      <input type="date" formControlName="birthDate" />
+      <input type="text" formControlName="phone" placeholder="Phone" />
+      <input type="text" formControlName="countryCode" placeholder="Country code" />
+      <label>
+        <input type="checkbox" formControlName="wantsInformation" />
+        Wants information
+      </label>
+      <button class="btn btn-primary" type="submit">Save</button>
+    </form>
+  </app-modal>
+
+  <app-modal [open]="deleteModalOpen()" title="Delete user" (closeModal)="deleteModalOpen.set(false)">
+    <p>Are you sure you want to delete this user?</p>
+    <button class="btn btn-primary" (click)="confirmDelete()">Confirm</button>
+  </app-modal>
+</div>

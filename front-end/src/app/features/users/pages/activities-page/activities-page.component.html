@@ -1,0 +1,46 @@
+<div class="page-container">
+  <div class="card block">
+    <h2>Activities</h2>
+
+    <div class="filters">
+      <input #userIdInput type="number" placeholder="User id" (input)="store.updateFilters({ userId: userIdInput.value ? +userIdInput.value : null })" />
+      <input #fullNameInput type="text" placeholder="Full name" (input)="store.updateFilters({ fullName: fullNameInput.value })" />
+      <input #activityInput type="text" placeholder="Activity" (input)="store.updateFilters({ activity: activityInput.value })" />
+      <input #dateFromInput type="date" (input)="store.updateFilters({ dateFrom: dateFromInput.value || null })" />
+      <input #dateToInput type="date" (input)="store.updateFilters({ dateTo: dateToInput.value || null })" />
+      <button class="btn btn-primary" (click)="search()">Search</button>
+    </div>
+
+    @if (store.loading()) {
+      <p>Loading...</p>
+    } @else {
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>User Id</th>
+            <th>Full Name</th>
+            <th>Activity</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of store.items(); track item.id) {
+            <tr>
+              <td>{{ item.activityDate | date:'short' }}</td>
+              <td>{{ item.userId }}</td>
+              <td>{{ item.fullName }}</td>
+              <td>{{ item.activityDetail }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <app-paginator
+        [pageNumber]="store.pageNumber()"
+        [pageSize]="store.pageSize()"
+        [totalCount]="store.totalCount()"
+        (pageChange)="changePage($event)">
+      </app-paginator>
+    }
+  </div>
+</div>

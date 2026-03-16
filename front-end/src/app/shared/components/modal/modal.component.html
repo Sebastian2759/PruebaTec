@@ -1,0 +1,14 @@
+@if (open) {
+  <div class="backdrop" (click)="closeModal.emit()">
+    <div class="modal card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ title }}</h3>
+        <button class="btn btn-secondary" (click)="closeModal.emit()">X</button>
+      </div>
+
+      <div class="modal-body">
+        <ng-content></ng-content>
+      </div>
+    </div>
+  </div>
+}

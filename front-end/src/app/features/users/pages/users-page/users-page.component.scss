@@ -1,0 +1,37 @@
+.block {
+  padding: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.filters,
+.form-grid,
+.actions,
+.detail-grid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.filters {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin-bottom: var(--space-4);
+}
+
+.form-grid {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border-default);
+  text-align: left;
+}
+
+.actions {
+  grid-template-columns: repeat(3, auto);
+}
